@@ -1,0 +1,228 @@
+# Copyright (C) 2024 WW CRM Plugin
+# This file is distributed under the same license as the WW CRM Plugin package.
+msgid ""
+msgstr ""
+"Project-Id-Version: WW CRM Plugin 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ww-crm-plugin\n"
+"POT-Creation-Date: 2024-01-15T10:00:00+00:00\n"
+"PO-Revision-Date: 2024-01-15 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: English (United States)\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: WP-CLI 2.8.1\n"
+"X-Domain: ww-crm\n"
+
+#: ww-crm-plugin.php:25
+msgid "Complete WhatsApp CRM solution for WordPress"
+msgstr ""
+
+#: ww-crm-plugin.php:26
+msgid "Capture leads, automate conversations, and boost sales - all through WhatsApp."
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:85
+msgid "WW CRM Dashboard"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:86
+msgid "WhatsApp CRM"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:92
+msgid "Leads"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:93
+msgid "Conversations"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:94
+msgid "Automation"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:95
+msgid "Team"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:96
+msgid "Settings"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:102
+msgid "Get Started Free"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:115
+msgid "WW CRM Plugin:"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:116
+msgid "Please configure your WhatsApp API settings to start using the plugin."
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:117
+msgid "Configure Now"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:124
+msgid "Success!"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:125
+msgid "Settings have been saved successfully."
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:132
+msgid "WW CRM + WooCommerce:"
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:133
+msgid "We detected WooCommerce on your site. Enable WooCommerce integration to automate order notifications and abandoned cart recovery."
+msgstr ""
+
+#: admin/class-ww-crm-admin.php:134
+msgid "Enable Integration"
+msgstr ""
+
+#: includes/class-ww-crm-database.php:45
+msgid "Hello! How can we help you today?"
+msgstr ""
+
+#: public/class-ww-crm-public.php:85
+msgid "Chat with us"
+msgstr ""
+
+#: public/partials/chat-widget.php:25
+msgid "WhatsApp Support"
+msgstr ""
+
+#: public/partials/chat-widget.php:28
+msgid "Usually replies instantly"
+msgstr ""
+
+#: public/partials/chat-widget.php:35
+msgid "Product Help"
+msgstr ""
+
+#: public/partials/chat-widget.php:36
+msgid "Pricing Info"
+msgstr ""
+
+#: public/partials/chat-widget.php:37
+msgid "Technical Support"
+msgstr ""
+
+#: public/partials/chat-widget.php:42
+msgid "Type a message..."
+msgstr ""
+
+#: public/partials/chat-shortcode.php:45
+msgid "Interested in your services"
+msgstr ""
+
+#: public/partials/chat-shortcode.php:46
+msgid "Get Help"
+msgstr ""
+
+#: admin/partials/dashboard.php:15
+msgid "Complete WhatsApp CRM Solution for WordPress"
+msgstr ""
+
+#: admin/partials/dashboard.php:25
+msgid "Total Leads"
+msgstr ""
+
+#: admin/partials/dashboard.php:30
+msgid "+12% this month"
+msgstr ""
+
+#: admin/partials/dashboard.php:34
+msgid "New Leads"
+msgstr ""
+
+#: admin/partials/dashboard.php:39
+msgid "+8% this week"
+msgstr ""
+
+#: admin/partials/dashboard.php:43
+msgid "Active Conversations"
+msgstr ""
+
+#: admin/partials/dashboard.php:48
+msgid "+5% today"
+msgstr ""
+
+#: admin/partials/dashboard.php:52
+msgid "Customers"
+msgstr ""
+
+#: admin/partials/dashboard.php:57
+msgid "+15% conversion"
+msgstr ""
+
+#: admin/partials/dashboard.php:70
+msgid "Recent Leads"
+msgstr ""
+
+#: admin/partials/dashboard.php:71
+msgid "View All Leads"
+msgstr ""
+
+#: admin/partials/dashboard.php:72
+msgid "Configure Settings"
+msgstr ""
+
+#: admin/partials/dashboard.php:79
+msgid "Name"
+msgstr ""
+
+#: admin/partials/dashboard.php:80
+msgid "Phone"
+msgstr ""
+
+#: admin/partials/dashboard.php:81
+msgid "Email"
+msgstr ""
+
+#: admin/partials/dashboard.php:82
+msgid "Source"
+msgstr ""
+
+#: admin/partials/dashboard.php:83
+msgid "Status"
+msgstr ""
+
+#: admin/partials/dashboard.php:84
+msgid "Date"
+msgstr ""
+
+#: admin/partials/dashboard.php:85
+msgid "Actions"
+msgstr ""
+
+#: admin/partials/dashboard.php:108
+msgid "Lead Analytics (Last 7 Days)"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "WW CRM Plugin"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://ww-crm.com"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Complete WhatsApp CRM solution for WordPress. Capture leads, automate conversations, and boost sales - all through WhatsApp."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "WW CRM Team"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://ww-crm.com"
+msgstr ""

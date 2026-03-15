@@ -66,3 +66,12 @@ ehthumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# WordPress plugin specific
+/languages/*.mo
+/languages/*.po
+*.pot.backup
+
+# Backup files
+*.bak
+*.backup
