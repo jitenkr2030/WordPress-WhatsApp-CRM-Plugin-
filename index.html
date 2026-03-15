@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WW CRM Plugin - WhatsApp CRM for WordPress | Complete Lead Management Solution</title>
+    <meta name="description" content="Transform your WordPress website into a powerful WhatsApp CRM machine. Capture leads, automate conversations, and boost sales with WW CRM Plugin.">
+    <meta name="keywords" content="WordPress plugin, WhatsApp CRM, lead management, customer relationship management, WhatsApp integration, WooCommerce automation">
+    <meta name="author" content="WW CRM Team">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="WW CRM Plugin - WhatsApp CRM for WordPress">
+    <meta property="og:description" content="Complete WhatsApp CRM solution for WordPress. Capture leads, automate conversations, and boost sales.">
+    <meta property="og:image" content="https://ww-crm.com/assets/og-image.jpg">
+    <meta property="og:url" content="https://ww-crm.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WW CRM Plugin - WhatsApp CRM for WordPress">
+    <meta name="twitter:description" content="Complete WhatsApp CRM solution for WordPress. Capture leads, automate conversations, and boost sales.">
+    <meta name="twitter:image" content="https://ww-crm.com/assets/twitter-card.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #25D366;
+            --secondary-color: #128C7E;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+        
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .hero .lead {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            margin-top: 40px;
+        }
+        
+        .hero-buttons .btn {
+            margin: 10px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 30px;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 3px solid var(--primary-color);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .price-period {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .lead {
+                font-size: 1.1rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+                margin-top: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fab fa-whatsapp"></i> WW CRM Plugin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#docs">Documentation</a></li>
+                    <li class="nav-item">
+                        <a href="https://wordpress.org/plugins/ww-crm-plugin" class="btn-primary-custom" target="_blank">
+                            Download Free
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1>Transform Your WordPress Site into a <span style="color: #25D366;">WhatsApp CRM</span> Machine</h1>
+                    <p class="lead">
+                        Capture leads automatically, manage conversations efficiently, and boost sales with the complete WhatsApp CRM solution for WordPress.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="https://wordpress.org/plugins/ww-crm-plugin" class="btn-primary-custom" target="_blank">
+                            <i class="fas fa-download"></i> Download Free Version
+                        </a>
+                        <a href="#demo" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-play"></i> Watch Demo
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <small class="text-white-50">
+                            <i class="fas fa-check"></i> 5000+ Active Users • 
+                            <i class="fas fa-check"></i> 4.9★ Rating • 
+                            <i class="fas fa-check"></i> 30-Day Money Back
+                        </small>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect fill='%23f8f9fa' width='800' height='600'/%3E%3Cpath fill='%2325D366' d='M400 100 L600 200 L600 400 L400 500 L200 400 L200 200 Z'/%3E%3Ctext x='400' y='300' text-anchor='middle' font-size='40' fill='white'%3EWhatsApp%3C/text%3E%3Ctext x='400' y='350' text-anchor='middle' font-size='30' fill='white'%3ECRM%3C/text%3E%3C/svg%3E" 
+                             alt="WhatsApp CRM Dashboard" class="img-fluid rounded-3 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="5000">0</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="300">0%</div>
+                        <div class="stat-label">Lead Increase</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="49">0</div>
+                        <div class="stat-label">User Rating</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="24">0/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold">Powerful Features for Every Business</h2>
+                <p class="lead text-muted">Everything you need to manage customer relationships through WhatsApp</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Lead Capture</h3>
+                        <p>Automatically capture leads from forms, page visits, and WooCommerce orders. No manual entry required.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Contact form integration</li>
+                            <li><i class="fas fa-check text-success"></i> WooCommerce orders</li>
+                            <li><i class="fas fa-check text-success"></i> Page visit tracking</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp Integration</h3>
+                        <p>Seamless integration with WhatsApp Business API for real-time customer communication.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Real-time messaging</li>
+                            <li><i class="fas fa-check text-success"></i> Message templates</li>
+                            <li><i class="fas fa-check text-success"></i> Conversation history</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>CRM Dashboard</h3>
+                        <p>Comprehensive dashboard with lead pipeline, analytics, and team performance metrics.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Kanban pipeline</li>
+                            <li><i class="fas fa-check text-success"></i> Real-time analytics</li>
+                            <li><i class="fas fa-check text-success"></i> Performance tracking</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Automation Engine</h3>
+                        <p>Smart workflows that automatically respond to leads, assign tasks, and follow up.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Trigger-based actions</li>
+                            <li><i class="fas fa-check text-success"></i> Auto-responders</li>
+                            <li><i class="fas fa-check text-success"></i> Time-based triggers</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>WooCommerce Integration</h3>
+                        <p>Deep integration with WooCommerce for order notifications and abandoned cart recovery.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Order notifications</li>
+                            <li><i class="fas fa-check text-success"></i> Abandoned cart recovery</li>
+                            <li><i class="fas fa-check text-success"></i> Shipping updates</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3>Team Management</h3>
+                        <p>Multi-agent support with role-based permissions and lead assignment rules.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check text-success"></i> Role-based access</li>
+                            <li><i class="fas fa-check text-success"></i> Lead assignment</li>
+                            <li><i class="fas fa-check text-success"></i> Internal notes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold">Simple, Transparent Pricing</h2>
+                <p class="lead text-muted">Start free, upgrade when you grow</p>
+            </div>
+            
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h3>Free</h3>
+                        <div class="price">₹0<span class="price-period">/forever</span></div>
+                        <p class="text-muted">Perfect for getting started</p>
+                        <ul class="list-unstyled my-4">
+                            <li><i class="fas fa-check text-success"></i> WhatsApp Chat Button</li>
+                            <li><i class="fas fa-check text-success"></i> Basic Lead Capture</li>
+                            <li><i class="fas fa-check text-success"></i> 5 Leads per month</li>
+                            <li><i class="fas fa-check text-success"></i> Email Support</li>
+                            <li><i class="fas fa-times text-muted"></i> CRM Dashboard</li>
+                            <li><i class="fas fa-times text-muted"></i> Automation</li>
+                        </ul>
+                        <a href="https://wordpress.org/plugins/ww-crm-plugin" class="btn btn-outline-primary btn-lg w-100" target="_blank">
+                            Get Started Free
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card featured">
+                        <h3>Pro</h3>
+                        <div class="price">₹999<span class="price-period">/year</span></div>
+                        <p class="text-muted">Most popular for growing businesses</p>
+                        <ul class="list-unstyled my-4">
+                            <li><i class="fas fa-check text-success"></i> Everything in Free</li>
+                            <li><i class="fas fa-check text-success"></i> Complete CRM Dashboard</li>
+                            <li><i class="fas fa-check text-success"></i> Automation Engine</li>
+                            <li><i class="fas fa-check text-success"></i> Team Management</li>
+                            <li><i class="fas fa-check text-success"></i> WooCommerce Integration</li>
+                            <li><i class="fas fa-check text-success"></i> Priority Support</li>
+                        </ul>
+                        <a href="#upgrade" class="btn-primary-custom btn-lg w-100">
+                            Get Pro - Most Popular
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h3>Agency</h3>
+                        <div class="price">₹4,999<span class="price-period">/year</span></div>
+                        <p class="text-muted">For agencies and enterprises</p>
+                        <ul class="list-unstyled my-4">
+                            <li><i class="fas fa-check text-success"></i> Everything in Pro</li>
+                            <li><i class="fas fa-check text-success"></i> White Label Option</li>
+                            <li><i class="fas fa-check text-success"></i> Custom API Access</li>
+                            <li><i class="fas fa-check text-success"></i> Dedicated Account Manager</li>
+                            <li><i class="fas fa-check text-success"></i> Multi-site License</li>
+                            <li><i class="fas fa-check text-success"></i> Phone Support</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg w-100">
+                            Contact Sales
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <p class="text-muted">
+                    <i class="fas fa-lock"></i> 30-day money-back guarantee • No hidden fees • Cancel anytime
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-4 fw-bold">Loved by Businesses Worldwide</h2>
+                <p class="lead text-muted">See what our customers are saying</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "WW CRM Plugin transformed our coaching business. Lead capture increased by 300% and conversion rate doubled!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RS</div>
+                            <div>
+                                <div class="fw-bold">Rahul Sharma</div>
+                                <small class="text-muted">CEO, EduTech Solutions</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "The automation features are incredible. We manage 50+ clients with WhatsApp CRM and save 20 hours weekly."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">PP</div>
+                            <div>
+                                <div class="fw-bold">Priya Patel</div>
+                                <small class="text-muted">Digital Marketing Agency</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-text">
+                            "WooCommerce integration is seamless. Abandoned cart recovery alone increased our revenue by 25%."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AK</div>
+                            <div>
+                                <div class="fw-bold">Amit Kumar</div>
+                                <small class="text-muted">E-commerce Store Owner</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center" data-aos="fade-up">
+                    <h2>Ready to Transform Your WhatsApp Business?</h2>
+                    <p class="lead mb-4">Join 5000+ businesses already using WW CRM Plugin</p>
+                    <div class="hero-buttons">
+                        <a href="https://wordpress.org/plugins/ww-crm-plugin" class="btn-primary-custom btn-lg" target="_blank">
+                            <i class="fas fa-download"></i> Download Free Version
+                        </a>
+                        <a href="#demo" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-play"></i> Schedule Demo
+                        </a>
+                    </div>
+                    <p class="mt-4 text-white-50">
+                        No credit card required • Setup in 5 minutes • Free forever plan available
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="fab fa-whatsapp"></i> WW CRM Plugin</h5>
+                    <p class="text-white-50">Complete WhatsApp CRM solution for WordPress websites</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Product</h6>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#features">Features</a>
+                        <a href="#pricing">Pricing</a>
+                        <a href="#demo">Demo</a>
+                        <a href="#docs">Documentation</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Support</h6>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#help">Help Center</a>
+                        <a href="#contact">Contact Us</a>
+                        <a href="#community">Community</a>
+                        <a href="#status">Status</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>Company</h6>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#about">About</a>
+                        <a href="#blog">Blog</a>
+                        <a href="#careers">Careers</a>
+                        <a href="#privacy">Privacy</a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6>WordPress</h6>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="https://wordpress.org/plugins/ww-crm-plugin" target="_blank">Plugin Page</a>
+                        <a href="https://wordpress.org/support/plugin/ww-crm-plugin" target="_blank">Support Forum</a>
+                        <a href="#reviews">Reviews</a>
+                        <a href="#changelog">Changelog</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center text-white-50">
+                <p>&copy; 2024 WW CRM Plugin. Built with ❤️ for WordPress community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919876543210?text=Hi!%20I'm%20interested%20in%20WW%20CRM%20Plugin" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Counter Animation
+        function animateCounter() {
+            const counters = document.querySelectorAll('[data-count]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Start counter animation when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.disconnect();
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.background = 'white';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
